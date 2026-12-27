@@ -1,0 +1,34 @@
+name: Beacon Firewall
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    name: Scan agent transcript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Scan with Beacon Firewall
+        id: beacon
+        uses: thefrostdev/beacon@v0
+        with:
+          input-file: transcripts/sample-session.jsonl
+          mode: balanced
+          format: sarif
+          sarif-file: beacon.sarif
+
+      - name: Upload SARIF to GitHub code scanning
+        if: ${{ always() && steps.beacon.outputs.sarif-file != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.beacon.outputs.sarif-file }}
+          category: beacon-firewall
