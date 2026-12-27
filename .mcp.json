@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "python3",
+      "args": [
+        "integrations/mcp-wrapper/beacon_mcp_wrapper.py",
+        "--user-goal",
+        "Help me with my project files",
+        "--",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.6.0",
+        "."
+      ]
+    }
+  }
+}
