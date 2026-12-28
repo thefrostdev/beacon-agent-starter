@@ -14,19 +14,31 @@ A starter project for Claude Code, Cursor, and MCP agents protected by [Beacon F
 
 ## Install Beacon
 
+**Linux and macOS:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thefrostdev/beacon/main/install.sh | sh
+```
+
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/thefrostdev/beacon/main/install.ps1 | iex
+```
+
 **Homebrew** (macOS and Linux):
 
 ```bash
 brew install thefrostdev/tap/beacon
 ```
 
-**npm** (requires Node.js):
+**Cargo** (requires Rust and Git):
 
 ```bash
-npx beacon-firewall install
+cargo install --git https://github.com/thefrostdev/beacon beacon-firewall --bin beacon-core
 ```
 
-This installs `beacon-core` to `~/.beacon/beacon-core`, where the included hooks find it.
+The install scripts verify the download's SHA-256 checksum and install `beacon-core` to `~/.local/bin` on Linux and macOS or `%LOCALAPPDATA%\Beacon\bin` on Windows. Cargo installs it to `~/.cargo/bin`. Make sure the install folder is on your PATH and restart your editor so the included hooks can find `beacon-core`, or set `BEACON_CORE` to the full path of the binary.
 
 **Docker**:
 
